@@ -1,0 +1,128 @@
+{
+  "table": "midnight-foundry",
+  "scores": {
+    "sling": 110,
+    "bumper": 1000,
+    "spin": 250,
+    "orbit": 5000,
+    "topLane": 500,
+    "inlane": 1000,
+    "outlane": 2500,
+    "door": 2500,
+    "standup": 2500,
+    "standupSet": 15000,
+    "deadEnd": 25000,
+    "pit": 5000,
+    "scoop": 10000,
+    "ramp": 10000,
+    "leftRamp": 0,
+    "rightRamp": 0
+  },
+  "ballSave": 12,
+  "skillShot": {
+    "window": 5,
+    "award": 25000
+  },
+  "combo": {
+    "window": 3,
+    "award": 5000
+  },
+  "bonus": {
+    "perTarget": 1000,
+    "perRamp": 5000,
+    "perOrbit": 3000,
+    "perSpin": 100,
+    "maxMultiplier": 5,
+    "countdown": 3.4
+  },
+  "orbit": {
+    "minSpeed": 0.9,
+    "cooldown": 0.8
+  },
+  "door": {
+    "id": "furnace-door",
+    "hits": 3
+  },
+  "standups": {
+    "ids": ["left-standup-0", "left-standup-1", "left-standup-2"]
+  },
+  "saucers": {
+    "pit": "slag-pit",
+    "scoop": "furnace"
+  },
+  "deadEnd": "dead-end",
+  "extraBall": {
+    "sets": 2
+  },
+  "locks": {
+    "needed": 2
+  },
+  "multiball": {
+    "balls": 3,
+    "ballSave": 10,
+    "jackpot": 50000,
+    "jackpotStep": 10000,
+    "superAfter": 3,
+    "superJackpot": 250000
+  },
+  "modeLight": {
+    "ramps": 2
+  },
+  "modes": [
+    {
+      "id": "smelt",
+      "name": "Abduction",
+      "kind": "timed",
+      "seconds": 30,
+      "shots": ["ramp"],
+      "goal": 4,
+      "perShot": 25000,
+      "complete": 75000
+    },
+    {
+      "id": "temper",
+      "name": "Shoot Them Down",
+      "kind": "count",
+      "seconds": 0,
+      "shots": ["standup", "door", "deadEnd"],
+      "goal": 6,
+      "perShot": 8000,
+      "complete": 60000
+    },
+    {
+      "id": "anneal",
+      "name": "Low Orbit",
+      "kind": "timed",
+      "seconds": 25,
+      "shots": ["orbit", "spin"],
+      "goal": 40,
+      "perShot": 2000,
+      "complete": 50000
+    },
+    {
+      "id": "cast",
+      "name": "Close Encounter",
+      "kind": "timed",
+      "seconds": 40,
+      "shots": ["leftRamp", "rightRamp", "orbit", "pit"],
+      "goal": 4,
+      "perShot": 30000,
+      "complete": 100000,
+      "distinct": true
+    }
+  ],
+  "wizard": {
+    "id": "molten-core",
+    "name": "Invasion",
+    "seconds": 45,
+    "shots": ["ramp", "orbit", "door", "standup", "deadEnd", "pit", "scoop"],
+    "perShot": 100000,
+    "balls": 3
+  },
+  "tilt": {
+    "warnings": 2,
+    "threshold": 1,
+    "decay": 0.6,
+    "nudge": 0.45
+  }
+}

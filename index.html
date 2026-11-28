@@ -1,0 +1,81 @@
+<!doctype html>
+<!--!
+  Whitewood
+  Copyright (c) 2026 Cliff Pyles
+  Released under the MIT License: https://opensource.org/license/mit
+  Original: https://codepen.io/editor/cliffpyles/pen/01a21073-b963-7328-99ae-2b02c55b5970
+-->
+<html lang="fr">
+  <head>
+<script type="importmap">
+{
+  "imports": {
+    "@dimforge/rapier3d-compat": "https://esm.sh/@dimforge/rapier3d-compat@0.21.0",
+    "@dimforge/rapier3d-compat/": "https://esm.sh/@dimforge/rapier3d-compat@0.21.0/",
+    "@pixi/3d": "https://esm.sh/@pixi/3d@0.1.0?deps=pixi.js@8.23.0",
+    "@pixi/3d/": "https://esm.sh/@pixi/3d@0.1.0/",
+    "@pixi/3d/extras": "https://esm.sh/@pixi/3d@0.1.0/extras?deps=pixi.js@8.23.0",
+    "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@5.107.1?deps=react@19.3.1",
+    "@tanstack/react-query/": "https://esm.sh/@tanstack/react-query@5.107.1/",
+    "@tanstack/react-router": "https://esm.sh/@tanstack/react-router@1.170.46?deps=react@19.3.1,react-dom@19.3.1",
+    "@tanstack/react-router/": "https://esm.sh/@tanstack/react-router@1.170.46/",
+    "pixi.js": "https://esm.sh/pixi.js@8.23.0",
+    "pixi.js/": "https://esm.sh/pixi.js@8.23.0/",
+    "react": "https://esm.sh/react@19.3.1",
+    "react-dom": "https://esm.sh/react-dom@19.3.1?deps=react@19.3.1",
+    "react-dom/": "https://esm.sh/react-dom@19.3.1/",
+    "react-dom/client": "https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1",
+    "react-icons": "https://esm.sh/react-icons@5.7.0?deps=react@19.3.1",
+    "react-icons/": "https://esm.sh/react-icons@5.7.0/",
+    "react-icons/gi": "https://esm.sh/react-icons@5.7.0/gi?deps=react@19.3.1&exports=GiPauseButton",
+    "react/": "https://esm.sh/react@19.3.1/",
+    "zod": "https://esm.sh/zod@4.6.7",
+    "zod/": "https://esm.sh/zod@4.6.7/",
+    "zustand": "https://esm.sh/zustand@5.1.0?deps=react@19.3.1",
+    "zustand/": "https://esm.sh/zustand@5.1.0/"
+  }
+}
+</script>
+
+    <meta charset="UTF-8" />
+    <meta name="author" content="Cliff Pyles" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="./app/styles.css" />
+  </head>
+  <body>
+    <div id="root">
+      <p id="startup-status" role="status"></p>
+    </div>
+    <script>
+      const showStartupError = (message) => {
+        const status = document.getElementById("startup-status");
+        if (status)
+          status.textContent = `The table failed to power on: ${message}`;
+      };
+      window.addEventListener("error", (event) =>
+        showStartupError(event.message || "a script failed to load")
+      );
+      window.addEventListener("unhandledrejection", (event) =>
+        showStartupError(String(event.reason))
+      );
+    </script>
+    <script type="module" src="./app/main.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://assets.commonletter.com/codepen.css"
+      media="print"
+      referrerpolicy="no-referrer-when-downgrade"
+    />
+  </body>
+</html>
