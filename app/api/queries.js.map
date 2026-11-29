@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "names": [
+    "queryOptions",
+    "parseOrThrow",
+    "rulesSchema",
+    "tablesSchema",
+    "resource",
+    "file",
+    "schema",
+    "queryKey",
+    "queryFn",
+    "response",
+    "fetch",
+    "URL",
+    "import",
+    "meta",
+    "url",
+    "href",
+    "ok",
+    "Error",
+    "status",
+    "json",
+    "tablesQuery",
+    "rulesQuery"
+  ],
+  "sources": [
+    "../../../../src/app/api/queries.ts"
+  ],
+  "mappings": "AAAA;;;;;;AAOA;AACA;AACA,SAASA,YAAY,QAAQ,uBAAuB;AAEpD,SAASC,YAAY,QAAQ,iBAAiB;AAC9C,SAASC,WAAW,EAAEC,YAAY,QAAQ,cAAc;AAExD,MAAMC,QAAQ,GAAGA,CAAIC,IAAY,EAAEC,MAAoB,KACrDN,YAAY,CAAC;EACXO,QAAQ,EAAE,CAACF,IAAI,CAAC;EAChBG,OAAO,EAAE,MAAAA,CAAA,KAAuB;IAC9B,MAAMC,QAAQ,GAAG,MAAMC,KAAK,CAC1B,IAAIC,GAAG,CAAC,cAAcN,IAAI,EAAE,EAAEO,MAAA,CAAOC,IAAI,CAACC,GAAG,CAAC,CAACC,IAAI,CACpD;IACD,IAAI,CAACN,QAAQ,CAACO,EAAE,EACd,MAAM,IAAIC,KAAK,CAAC,UAAUZ,IAAI,UAAUI,QAAQ,CAACS,MAAM,EAAE,CAAC;IAC5D,OAAOjB,YAAY,CAACK,MAAM,EAAE,MAAMG,QAAQ,CAACU,IAAI,EAAE,EAAE,UAAUd,IAAI,EAAE,CAAC;EACtE;CACD,CAAC;AAEJ,OAAO,MAAMe,WAAW,GAAGhB,QAAQ,CAAC,aAAa,EAAED,YAAY,CAAC;AAChE,OAAO,MAAMkB,UAAU,GAAGjB,QAAQ,CAAC,YAAY,EAAEF,WAAW,CAAC",
+  "ignoreList": []
+}

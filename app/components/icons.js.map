@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "names": [
+    "GiPauseButton",
+    "size",
+    "PauseIcon",
+    "_jsx"
+  ],
+  "sources": [
+    "../../../../src/app/components/icons.tsx"
+  ],
+  "mappings": ";AAAA;;;;;;AAOA;AACA;AACA,SAASA,aAAa,QAAQ,gBAAgB;AAE9C,MAAMC,IAAI,GAAG,EAAE;AAEf,OAAO,MAAMC,SAAS,GAAGA,CAAA,KAAMC,IAAA,CAACH,aAAa;EAACC,IAAI,EAAEA,IAAI;EAAA,eAAc;AAAM,EAAG",
+  "ignoreList": []
+}

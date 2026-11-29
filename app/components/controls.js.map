@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "names": [
+    "Button",
+    "onPress",
+    "tone",
+    "children",
+    "_jsx",
+    "type",
+    "className",
+    "onClick",
+    "IconButton",
+    "label",
+    "title"
+  ],
+  "sources": [
+    "../../../../src/app/components/controls.tsx"
+  ],
+  "mappings": ";AAiBA,OAAO,MAAMA,MAAM,GAAGA,CAAC;EACrBC,OAAO;EACPC,IAAI,GAAG,WAAW;EAClBC;AAAQ,CACI,KACZC,IAAA;EAAQC,IAAI,EAAC,QAAQ;EAACC,SAAS,EAAE,iBAAiBJ,IAAI,EAAE;EAAEK,OAAO,EAAEN,OAAO;EAAAE,QAAA,EACvEA;AAAQ,EAEZ;AAED,OAAO,MAAMK,UAAU,GAAGA,CAAC;EACzBP,OAAO;EACPQ,KAAK;EACLN;AAAQ,CAKT,KACCC,IAAA;EACEC,IAAI,EAAC,QAAQ;EACbC,SAAS,EAAC,aAAa;EACvBC,OAAO,EAAEN,OAAO;EAAA,cACJQ,KAAK;EACjBC,KAAK,EAAED,KAAK;EAAAN,QAAA,EAEXA;AAAQ,EAEZ",
+  "ignoreList": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "names": [
+    "QueryClient",
+    "QueryClientProvider",
+    "queryClient",
+    "defaultOptions",
+    "queries",
+    "staleTime",
+    "Infinity",
+    "retry",
+    "refetchOnWindowFocus",
+    "ApiProvider",
+    "children",
+    "_jsx",
+    "client"
+  ],
+  "sources": [
+    "../../../../src/app/api/client.tsx"
+  ],
+  "mappings": ";AAUA,SAASA,WAAW,EAAEC,mBAAmB,QAAQ,uBAAuB;AAExE,OAAO,MAAMC,WAAW,GAAG,IAAIF,WAAW,CAAC;EACzCG,cAAc,EAAE;IACdC,OAAO,EAAE;MAAEC,SAAS,EAAEC,QAAQ;MAAEC,KAAK,EAAE,CAAC;MAAEC,oBAAoB,EAAE;IAAK;;CAExE,CAAC;AAEF,OAAO,MAAMC,WAAW,GAAGA,CAAC;EAAEC;AAAQ,CAA2B,KAC/DC,IAAA,CAACV,mBAAmB;EAACW,MAAM,EAAEV,WAAW;EAAAQ,QAAA,EAAGA;AAAQ,EACpD",
+  "ignoreList": []
+}

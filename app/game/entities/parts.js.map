@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "names": [
+    "createRegistry",
+    "parts",
+    "Map",
+    "add",
+    "handle",
+    "part",
+    "set",
+    "get"
+  ],
+  "sources": [
+    "../../../../../src/app/game/entities/parts.ts"
+  ],
+  "mappings": "AAAA;;;;;;AAsCA,OAAO,MAAMA,cAAc,GAAGA,CAAA,KAAe;EAC3C,MAAMC,KAAK,GAAG,IAAIC,GAAG,EAAgB;EACrC,OAAO;IACLC,GAAG,EAAEA,CAACC,MAAM,EAAEC,IAAI,KAAI;MACpBJ,KAAK,CAACK,GAAG,CAACF,MAAM,EAAEC,IAAI,CAAC;IACzB,CAAC;IACDE,GAAG,EAAGH,MAAM,IAAKH,KAAK,CAACM,GAAG,CAACH,MAAM;GAClC;AACH,CAAC",
+  "ignoreList": []
+}
