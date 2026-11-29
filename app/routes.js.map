@@ -1,0 +1,38 @@
+{
+  "version": 3,
+  "names": [
+    "createHashHistory",
+    "createRootRouteWithContext",
+    "createRoute",
+    "createRouter",
+    "Outlet",
+    "playSearchSchema",
+    "settingsSearchSchema",
+    "tableSearchSchema",
+    "PlayView",
+    "ResultsView",
+    "ScoresView",
+    "SettingsView",
+    "TitleView",
+    "rootRoute",
+    "component",
+    "titleRoute",
+    "getParentRoute",
+    "path",
+    "validateSearch",
+    "playRoute",
+    "resultsRoute",
+    "scoresRoute",
+    "settingsRoute",
+    "routeTree",
+    "addChildren",
+    "createAppRouter",
+    "context",
+    "history"
+  ],
+  "sources": [
+    "../../../src/app/routes.tsx"
+  ],
+  "mappings": "AAAA;;;;;;AAUA,SACEA,iBAAiB,EACjBC,0BAA0B,EAC1BC,WAAW,EACXC,YAAY,EACZC,MAAM,QACD,wBAAwB;AAC/B,SACEC,gBAAgB,EAChBC,oBAAoB,EACpBC,iBAAiB,QACZ,cAAc;AACrB,SAASC,QAAQ,QAAQ,iBAAiB;AAC1C,SAASC,WAAW,QAAQ,oBAAoB;AAChD,SAASC,UAAU,QAAQ,mBAAmB;AAC9C,SAASC,YAAY,QAAQ,qBAAqB;AAClD,SAASC,SAAS,QAAQ,kBAAkB;AAM5C,MAAMC,SAAS,GAAGZ,0BAA0B,EAAiB,CAAC;EAC5Da,SAAS,EAAEV;CACZ,CAAC;AAEF;AACA;AACA,MAAMW,UAAU,GAAGb,WAAW,CAAC;EAC7Bc,cAAc,EAAEA,CAAA,KAAMH,SAAS;EAC/BI,IAAI,EAAE,GAAG;EACTC,cAAc,EAAEb,gBAAgB;EAChCS,SAAS,EAAEF;CACZ,CAAC;AACF,MAAMO,SAAS,GAAGjB,WAAW,CAAC;EAC5Bc,cAAc,EAAEA,CAAA,KAAMH,SAAS;EAC/BI,IAAI,EAAE,OAAO;EACbC,cAAc,EAAEb,gBAAgB;EAChCS,SAAS,EAAEN;CACZ,CAAC;AACF,MAAMY,YAAY,GAAGlB,WAAW,CAAC;EAC/Bc,cAAc,EAAEA,CAAA,KAAMH,SAAS;EAC/BI,IAAI,EAAE,UAAU;EAChBC,cAAc,EAAEX,iBAAiB;EACjCO,SAAS,EAAEL;CACZ,CAAC;AACF,MAAMY,WAAW,GAAGnB,WAAW,CAAC;EAC9Bc,cAAc,EAAEA,CAAA,KAAMH,SAAS;EAC/BI,IAAI,EAAE,SAAS;EACfC,cAAc,EAAEX,iBAAiB;EACjCO,SAAS,EAAEJ;CACZ,CAAC;AACF,MAAMY,aAAa,GAAGpB,WAAW,CAAC;EAChCc,cAAc,EAAEA,CAAA,KAAMH,SAAS;EAC/BI,IAAI,EAAE,WAAW;EACjBC,cAAc,EAAEZ,oBAAoB;EACpCQ,SAAS,EAAEH;CACZ,CAAC;AAEF,MAAMY,SAAS,GAAGV,SAAS,CAACW,WAAW,CAAC,CACtCT,UAAU,EACVI,SAAS,EACTC,YAAY,EACZC,WAAW,EACXC,aAAa,CACd,CAAC;AAEF,OAAO,MAAMG,eAAe,GAAIC,OAAsB,IACpDvB,YAAY,CAAC;EAAEoB,SAAS;EAAEI,OAAO,EAAE3B,iBAAiB,EAAE;EAAE0B;AAAO,CAAE,CAAC",
+  "ignoreList": []
+}

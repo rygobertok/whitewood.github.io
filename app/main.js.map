@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "names": [
+    "RAPIER",
+    "createRoot",
+    "RouterProvider",
+    "ApiProvider",
+    "en",
+    "strings",
+    "createAppRouter",
+    "reportError",
+    "error",
+    "info",
+    "console",
+    "componentStack",
+    "window",
+    "addEventListener",
+    "event",
+    "reason",
+    "mount",
+    "document",
+    "getElementById",
+    "Error",
+    "title",
+    "pageTitle",
+    "init",
+    "router",
+    "render",
+    "_jsx",
+    "children"
+  ],
+  "sources": [
+    "../../../src/app/main.tsx"
+  ],
+  "mappings": ";AAAA;;;;;;AAOA;AACA;AACA,OAAOA,MAAM,MAAM,2BAA2B;AAE9C,SAASC,UAAU,QAAQ,kBAAkB;AAC7C,SAASC,cAAc,QAAQ,wBAAwB;AACvD,SAASC,WAAW,QAAQ,iBAAiB;AAC7C,SAASC,EAAE,IAAIC,OAAO,QAAQ,iBAAiB;AAC/C,SAASC,eAAe,QAAQ,aAAa;AAE7C,MAAMC,WAAW,GAAGA,CAACC,KAAc,EAAEC,IAAgB,KAAU;EAC7DC,OAAO,CAACF,KAAK,CAACA,KAAK,EAAEC,IAAI,EAAEE,cAAc,IAAI,EAAE,CAAC;AAClD,CAAC;AAEDC,MAAM,CAACC,gBAAgB,CAAC,OAAO,EAAGC,KAAK,IAAKP,WAAW,CAACO,KAAK,CAACN,KAAK,CAAC,CAAC;AACrEI,MAAM,CAACC,gBAAgB,CAAC,oBAAoB,EAAGC,KAAK,IAClDP,WAAW,CAACO,KAAK,CAACC,MAAM,CAAC,CAC1B;AAED,MAAMC,KAAK,GAAGC,QAAQ,CAACC,cAAc,CAAC,MAAM,CAAC;AAC7C,IAAIF,KAAK,KAAK,IAAI,EAAE,MAAM,IAAIG,KAAK,CAAC,0CAA0C,CAAC;AAE/EF,QAAQ,CAACG,KAAK,GAAGf,OAAO,CAACgB,SAAS;AAClC,MAAMrB,MAAM,CAACsB,IAAI,EAAE;AAEnB,MAAMC,MAAM,GAAGjB,eAAe,CAAC;EAAEC;AAAW,CAAE,CAAC;AAE/CN,UAAU,CAACe,KAAK,CAAC,CAACQ,MAAM,CACtBC,IAAA,CAACtB,WAAW;EAAAuB,QAAA,EACVD,IAAA,CAACvB,cAAc;IAACqB,MAAM,EAAEA;EAAM;AAAI,EACtB,CACf",
+  "ignoreList": []
+}
