@@ -1,0 +1,1468 @@
+/*!
+ * Whitewood
+ * Copyright (c) 2026 Cliff Pyles
+ * Released under the MIT License: https://opensource.org/license/mit
+ * Original: https://codepen.io/editor/cliffpyles/pen/01a21073-b963-7328-99ae-2b02c55b5970
+ */
+
+/* Intended use: the pen's tokens, base styles, one section per component
+   kind, and responsive rules. Placeholder values until the brief sets the system. */
+
+/* -------------------------------------------------------------------------
+   Tokens
+   ------------------------------------------------------------------------- */
+:root {
+  --ink-primary: #e6edf3;
+  --ink-muted: #8b98a8;
+  --ground-cabinet: #0d1117;
+  --ground-panel: rgb(13 17 23 / 0.86);
+  --accent-insert-coin: #f2b33d;
+  --font-body: system-ui, sans-serif;
+  --font-readout: ui-monospace, monospace;
+  --font-display:
+    "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif;
+  --size-label: 0.75rem;
+  --size-readout: 1.5rem;
+  --size-heading: 2rem;
+  --size-title: clamp(2.5rem, 10vw, 5rem);
+  --space-none: 0;
+  --space-tight: 0.5rem;
+  --space-base: 1rem;
+  --space-loose: 2rem;
+  --target-thumb: 3rem;
+  --radius-button: 0.5rem;
+  --duration-press: 120ms;
+  --duration-callout: 1800ms;
+  --accent-hot: #ff7a1a;
+  --accent-warn: #ff4d4d;
+  --ground-glass: rgb(7 8 11 / 0.72);
+  --size-callout: clamp(1.25rem, 4.5vw, 2rem);
+  --size-initials: clamp(2.5rem, 12vw, 4rem);
+  --width-panel: 36rem;
+  --ground-field: rgb(255 255 255 / 0.04);
+  --line-field: rgb(255 255 255 / 0.14);
+  --hint-top: 22vh;
+  --band-portrait: 0rem;
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--ground-cabinet);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Screens
+   ------------------------------------------------------------------------- */
+.screen {
+  position: relative;
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* The title, set like a picture-house bill beside the machine. */
+.title-bill {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  text-align: center;
+}
+
+.title-kicker {
+  margin: 0;
+  color: var(--accent-insert-coin);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.title-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff4dc;
+  text-shadow:
+    0 0 0.35em rgb(255 170 70 / 0.35),
+    0 0.06em 0 #b8451c;
+}
+
+.screen > *:not(.backdrop-light) {
+  position: relative;
+}
+
+/* The title over the live table: beside the cabinet on wide screens, low
+   over the cabinet front on tall ones, on a soft dark wash so the bill reads
+   against the lit machine. */
+.title-panel {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: max(22rem, calc(50% - 16rem));
+  background: linear-gradient(
+    90deg,
+    rgb(5 6 9 / 0.88),
+    rgb(5 6 9 / 0.55) 70%,
+    transparent
+  );
+}
+
+.title-panel .title-name {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .title-panel {
+    inset: auto 0 0;
+    width: auto;
+    padding-top: 4rem;
+    background: linear-gradient(
+      0deg,
+      rgb(5 6 9 / 0.94) 55%,
+      rgb(5 6 9 / 0.6) 80%,
+      transparent
+    );
+  }
+
+  /* The machine's own backglass carries the name here: the bill's heading
+     stays for screen readers only. */
+  /* The machine's display cycles the high score in attract mode. */
+  .title-panel .title-bill,
+  .title-panel .readout {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The top score in the backbox display's dot-matrix orange. */
+.readout-dmd .readout-value {
+  color: #ff9a3c;
+  text-shadow: 0 0 0.5em rgb(255 120 40 / 0.55);
+  letter-spacing: 0.08em;
+}
+
+.status {
+  color: var(--ink-muted);
+}
+
+/* -------------------------------------------------------------------------
+   Table
+   ------------------------------------------------------------------------- */
+.table {
+  position: relative;
+  height: 100%;
+}
+
+.table-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+/* -------------------------------------------------------------------------
+   HUD and readouts
+   ------------------------------------------------------------------------- */
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.readout {
+  display: grid;
+  justify-items: center;
+}
+
+.readout-label {
+  color: var(--ink-muted);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.readout-value {
+  font-family: var(--font-readout);
+  font-size: var(--size-readout);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+   Overlays
+   ------------------------------------------------------------------------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ground-panel);
+}
+
+/* A menu of actions: one column, every button the width of the widest. */
+.menu-column {
+  min-width: 12rem;
+}
+
+.overlay-heading {
+  font-family: var(--font-display);
+  font-size: var(--size-heading);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff4dc;
+}
+
+/* -------------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------------- */
+/* Buttons in the machine's dress: period display type on dark glass, warm
+   bulb-white edges; the main action a lit amber insert. */
+.button,
+.icon-button {
+  min-width: var(--target-thumb);
+  min-height: var(--target-thumb);
+  border: 1px solid rgb(255 236 200 / 0.28);
+  border-radius: var(--radius-button);
+  background: rgb(255 236 200 / 0.05);
+  color: #f3ead8;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform var(--duration-press),
+    background-color var(--duration-press),
+    border-color var(--duration-press);
+}
+
+.button {
+  padding: var(--space-tight) var(--space-loose);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.button:hover,
+.icon-button:hover {
+  border-color: rgb(255 236 200 / 0.55);
+  background: rgb(255 236 200 / 0.1);
+}
+
+.button-primary {
+  border-color: #ffc46b;
+  background: linear-gradient(#ffb547, #e8892a);
+  color: #241404;
+  box-shadow:
+    0 0 1.25rem rgb(255 160 60 / 0.4),
+    inset 0 1px 0 rgb(255 240 210 / 0.6);
+}
+
+.button-primary:hover {
+  border-color: #ffe0a8;
+  background: linear-gradient(#ffc45f, #f0973a);
+}
+
+.button:active,
+.icon-button:active {
+  transform: scale(0.96);
+}
+
+.button:focus-visible,
+.icon-button:focus-visible {
+  outline: 2px solid var(--accent-insert-coin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon-button {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   HUD tags and mode panel
+   ------------------------------------------------------------------------- */
+.hud {
+  pointer-events: none;
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.hud-tag {
+  padding: 0.125rem var(--space-tight);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-button);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.hud-tag-hot {
+  border-color: var(--accent-hot);
+  color: var(--accent-hot);
+}
+
+.hud-tag-warn {
+  border-color: var(--accent-warn);
+  color: var(--accent-warn);
+}
+
+.mode-panel {
+  display: grid;
+  justify-items: end;
+  padding: var(--space-tight) var(--space-base);
+  border-left: 2px solid var(--accent-hot);
+  background: var(--ground-glass);
+}
+
+.mode-name {
+  color: var(--accent-hot);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.mode-timer,
+.mode-progress {
+  font-family: var(--font-readout);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+   Callouts
+   ------------------------------------------------------------------------- */
+.callouts {
+  position: absolute;
+  inset: 22% 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-tight);
+  pointer-events: none;
+}
+
+.callout {
+  margin: 0;
+  padding: var(--space-tight) var(--space-loose);
+  background: var(--ground-glass);
+  color: var(--accent-insert-coin);
+  font-size: var(--size-callout);
+  font-weight: 700;
+  text-transform: uppercase;
+  animation: callout-in var(--duration-press) ease-out;
+}
+
+.callout-tilt,
+.callout-tiltWarning {
+  color: var(--accent-warn);
+}
+
+.callout-jackpot,
+.callout-superJackpot,
+.callout-multiball,
+.callout-wizard {
+  color: var(--accent-hot);
+}
+
+@keyframes callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.96);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Bonus count
+   ------------------------------------------------------------------------- */
+.bonus {
+  position: absolute;
+  inset: auto 0 18%;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-tight);
+  margin: 0 auto;
+  padding: var(--space-base) var(--space-loose);
+  max-width: 22rem;
+  background: var(--ground-glass);
+  pointer-events: none;
+}
+
+.bonus-heading {
+  color: var(--ink-muted);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.bonus-lines {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  margin: 0;
+}
+
+.bonus-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+
+.bonus-line dd {
+  margin: 0;
+  font-family: var(--font-readout);
+}
+
+.bonus-count {
+  color: var(--ink-muted);
+}
+
+.bonus-multiplier,
+.bonus-total {
+  margin: 0;
+}
+
+.bonus-total strong {
+  color: var(--accent-insert-coin);
+  font-family: var(--font-readout);
+  font-size: var(--size-readout);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callout {
+    animation: callout-fade var(--duration-press) linear;
+  }
+
+  @keyframes callout-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Scrolling screens and panels
+   ------------------------------------------------------------------------- */
+.screen-scroll {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: max(var(--space-loose), env(safe-area-inset-top)) var(--space-base)
+    max(var(--space-loose), env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.overlay-scroll {
+  overflow-y: auto;
+  place-items: start center;
+  padding: max(var(--space-base), env(safe-area-inset-top)) var(--space-base)
+    max(var(--space-base), env(safe-area-inset-bottom));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   Settings
+   ------------------------------------------------------------------------- */
+.settings {
+  display: grid;
+  gap: var(--space-loose);
+  width: min(100%, var(--width-panel));
+  padding: var(--space-base) 0;
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-base);
+}
+
+.field-group-title {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-tight);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-label {
+  font-weight: 600;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--size-label);
+}
+
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.choice-option {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 3.5rem;
+}
+
+.choice-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-option span {
+  display: grid;
+  place-items: center;
+  min-height: var(--target-thumb);
+  padding: 0 var(--space-tight);
+  background: var(--ground-field);
+  cursor: pointer;
+  transition: background var(--duration-press);
+}
+
+.choice-option input:checked + span {
+  background: var(--accent-insert-coin);
+  color: var(--ground-cabinet);
+  font-weight: 700;
+}
+
+.choice-option input:focus-visible + span {
+  outline: 2px solid var(--accent-insert-coin);
+  outline-offset: -4px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  min-height: var(--target-thumb);
+  cursor: pointer;
+}
+
+.toggle-text {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle-track {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-field);
+  border-radius: 1rem;
+  background: var(--ground-field);
+  transition: background var(--duration-press);
+}
+
+.toggle-track::after {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  content: "";
+  transition: transform var(--duration-press);
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--accent-insert-coin);
+}
+
+.toggle input:checked + .toggle-track::after {
+  background: var(--ground-cabinet);
+  transform: translateX(1.25rem);
+}
+
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--accent-insert-coin);
+}
+
+.key-field {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-tight);
+}
+
+.key-caps {
+  display: flex;
+  gap: 0.25rem;
+}
+
+kbd {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--line-field);
+  border-radius: 0.25rem;
+  background: var(--ground-field);
+  font-family: var(--font-readout);
+  font-size: var(--size-label);
+}
+
+.button-small {
+  min-height: 2.25rem;
+  padding: 0 var(--space-base);
+}
+
+.settings-more summary {
+  min-height: var(--target-thumb);
+  padding: var(--space-tight) 0;
+  color: var(--accent-insert-coin);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-more-body {
+  display: grid;
+  gap: var(--space-loose);
+  padding-top: var(--space-base);
+}
+
+.clear-scores {
+  display: grid;
+  gap: var(--space-tight);
+  justify-items: start;
+}
+
+/* -------------------------------------------------------------------------
+   High scores and initials
+   ------------------------------------------------------------------------- */
+.scores {
+  width: min(100%, 26rem);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores th {
+  padding: var(--space-tight);
+  color: var(--ink-muted);
+  font-size: var(--size-label);
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.scores td {
+  padding: var(--space-tight);
+  border-top: 1px solid var(--line-field);
+}
+
+/* Initials and scores in the backbox display's dot-matrix orange. */
+.scores-initials {
+  font-family: var(--font-readout);
+  letter-spacing: 0.2em;
+  color: #ff9a3c;
+}
+
+.scores-number {
+  font-family: var(--font-readout);
+  text-align: right;
+  color: #ff9a3c;
+  text-shadow: 0 0 0.45em rgb(255 120 40 / 0.45);
+}
+
+.scores th.scores-number {
+  text-align: right;
+}
+
+.scores-date {
+  color: var(--ink-muted);
+}
+
+.scores-new td {
+  background: rgb(242 179 61 / 0.14);
+  color: var(--accent-insert-coin);
+}
+
+.initials {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-base);
+}
+
+.initials-field {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-tight);
+}
+
+.initials-input {
+  width: 5.6ch;
+  padding: var(--space-tight) 0 var(--space-tight) 0.6ch;
+  border: 0;
+  border-bottom: 3px solid var(--accent-insert-coin);
+  background: transparent;
+  color: var(--accent-insert-coin);
+  font-family: var(--font-readout);
+  font-size: var(--size-initials);
+  letter-spacing: 0.6ch;
+  text-transform: uppercase;
+}
+
+.initials-input:focus-visible {
+  outline: 2px solid var(--accent-insert-coin);
+  outline-offset: 4px;
+}
+
+.readout-final {
+  font-size: var(--size-heading);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 30rem) {
+  .scores-date {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Frame readout and the player's motion setting
+   ------------------------------------------------------------------------- */
+.frame-readout {
+  position: absolute;
+  inset: auto auto max(var(--space-tight), env(safe-area-inset-bottom))
+    var(--space-tight);
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-readout);
+  font-size: var(--size-label);
+  pointer-events: none;
+}
+
+:root[data-motion="reduce"] .callout {
+  animation: callout-fade var(--duration-press) linear;
+}
+
+:root[data-motion="full"] .callout {
+  animation: callout-in var(--duration-press) ease-out;
+}
+
+@keyframes callout-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Sound sliders
+   ------------------------------------------------------------------------- */
+.slider {
+  display: grid;
+  gap: var(--space-tight);
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider-value {
+  color: var(--ink-muted);
+  font-family: var(--font-readout);
+}
+
+.slider input {
+  width: 100%;
+  min-height: var(--target-thumb);
+  accent-color: var(--accent-insert-coin);
+}
+
+/* -------------------------------------------------------------------------
+   Touch hints for the first ball
+   ------------------------------------------------------------------------- */
+.hints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: var(--space-tight) var(--space-base);
+  border: 1px dashed var(--line-field);
+  border-radius: var(--radius-button);
+  background: var(--ground-glass);
+  color: var(--ink-primary);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+}
+
+.hint span {
+  color: var(--accent-insert-coin);
+}
+
+/* The keyboard controls card: printed like the apron's instruction cards,
+   a red band over cream stock, standing in the room beside the cabinet. */
+.key-hints {
+  position: absolute;
+  top: 50%;
+  right: max(var(--space-loose), env(safe-area-inset-right));
+  transform: translateY(-50%);
+  width: min(21rem, calc(50vw - 15rem));
+  min-width: 14rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: #efe6d2;
+  color: #2a2118;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.key-hints-heading {
+  margin: 0;
+  padding: 0.45rem var(--space-base);
+  background: #c62f25;
+  color: #fff6e8;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.key-hints dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.8rem var(--space-base) 0.9rem;
+}
+
+.key-hint {
+  display: grid;
+  grid-template-columns: 8.75rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.key-hint dt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.key-hint dd {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.key-hints kbd {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid #8c7b62;
+  border-bottom-width: 2px;
+  border-radius: 0.2rem;
+  background: #fbf6ea;
+  font-family: var(--font-readout);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Too narrow beside the cabinet: the card is left out. */
+@media (max-width: 62rem) {
+  .key-hints {
+    display: none;
+  }
+}
+
+.hint-nudge {
+  top: calc(var(--hint-top) + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hint-left,
+.hint-right {
+  bottom: max(var(--space-loose), env(safe-area-inset-bottom));
+}
+
+.hint-left {
+  left: max(var(--space-base), env(safe-area-inset-left));
+}
+
+.hint-right {
+  right: max(var(--space-base), env(safe-area-inset-right));
+}
+
+/* -------------------------------------------------------------------------
+   Backdrop display: the wall of light behind the machine
+   ------------------------------------------------------------------------- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* All of the wall's light is one small canvas (views/scene.ts). */
+.backdrop-light {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The board: score on the left of the machine, events on the right. */
+.board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr min(60vh, 44vw) 1fr;
+  align-items: center;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+  pointer-events: none;
+}
+
+.board-left {
+  position: relative;
+  grid-column: 1;
+  justify-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+  padding-inline-end: clamp(0.5rem, 2vw, 2rem);
+}
+
+.board-right {
+  position: relative;
+  grid-column: 3;
+  justify-self: start;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1.4rem;
+  min-block-size: 60vh;
+  padding-inline-start: clamp(0.5rem, 2vw, 2rem);
+}
+
+/* Soft halos behind the type: separate layers, so changing or animating
+   type never repaints a blur. */
+.board-left::before,
+.board-right::before {
+  content: "";
+  position: absolute;
+  inset: -30% -20%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--bd-glow) 42%, transparent),
+    color-mix(in oklab, var(--bd-glow) 12%, transparent) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.board-label {
+  font: 700 0.78rem/1 var(--font-body);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--bd-accent) 70%, white);
+  opacity: 0.8;
+}
+
+.board-score-value {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 7.4vw, 9.5rem);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    #fff 20%,
+    var(--bd-accent) 55%,
+    var(--bd-glow) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.board-balls {
+  display: grid;
+  justify-items: end;
+  gap: 0.45rem;
+}
+
+.board-pips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.board-pip {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--bd-accent) 70%, transparent);
+}
+
+.board-pip-spent {
+  border-color: color-mix(in oklab, var(--bd-accent) 25%, transparent);
+}
+
+.board-pip-live {
+  background: var(--bd-accent);
+  border-color: #fff;
+  box-shadow:
+    0 0 0.6rem var(--bd-glow),
+    0 0 1.4rem color-mix(in oklab, var(--bd-glow) 60%, transparent);
+}
+
+.board-extra {
+  font: 800 1rem/1 var(--font-display);
+  color: var(--bd-accent);
+}
+
+.board-multiplier {
+  will-change: transform, opacity;
+  font: 900 clamp(2rem, 3.6vw, 3.6rem) / 1 var(--font-display);
+  color: #fff;
+  text-shadow:
+    0 0 0.3em var(--bd-glow),
+    0 0 0.8em color-mix(in oklab, var(--bd-glow) 60%, transparent);
+  animation: bd-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes bd-pop {
+  from {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.board-mode {
+  will-change: transform, opacity;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  animation: bd-arrive 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.board-mode-name {
+  font: 900 clamp(2.4rem, 4.6vw, 5rem) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    180deg,
+    #fff 10%,
+    var(--bd-accent) 60%,
+    var(--bd-glow)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.board-mode-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.board-mode-timer {
+  font: 800 clamp(2rem, 3.4vw, 3.6rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 0 0 0.3em var(--bd-glow);
+}
+
+.board-mode-progress {
+  font: 700 1.2rem/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bd-accent);
+}
+
+.board-mode-bar {
+  inline-size: clamp(10rem, 18vw, 18rem);
+  block-size: 0.35rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--bd-accent) 18%, transparent);
+  overflow: hidden;
+}
+
+.board-mode-fill {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--bd-glow), #fff);
+  box-shadow: 0 0 0.6rem var(--bd-glow);
+  transition: inline-size 0.4s ease;
+}
+
+.board-jackpot {
+  will-change: transform, opacity;
+  display: grid;
+  gap: 0.3rem;
+  animation: bd-arrive 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.board-jackpot-value {
+  font: 900 clamp(2rem, 3.8vw, 4rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow:
+    0 0 0.25em var(--bd-glow),
+    0 0 0.7em color-mix(in oklab, var(--bd-glow) 60%, transparent);
+}
+
+@keyframes bd-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.board-callouts {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.board-callout {
+  will-change: transform, opacity;
+  margin: 0;
+  display: grid;
+  gap: 0.15rem;
+  animation: bd-callout 2.2s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.board-callout-head {
+  font: 900 clamp(1.9rem, 4vw, 4.4rem) / 0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  background: linear-gradient(180deg, #fff 30%, var(--bd-accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.board-callout-long .board-callout-head {
+  font-size: clamp(1.2rem, 2.2vw, 2.2rem);
+  inline-size: min(22ch, 100%);
+}
+
+.board-callout-tail {
+  font: 800 clamp(1.3rem, 2.5vw, 2.6rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--bd-accent);
+}
+
+@keyframes bd-callout {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+    transform-origin: 0 50%;
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.8rem);
+  }
+}
+
+.board-tilt,
+.board-warning {
+  margin: 0;
+  font: 900 clamp(2.6rem, 5vw, 5.4rem) / 1 var(--font-display);
+  text-transform: uppercase;
+  color: var(--accent-warn);
+  text-shadow: 0 0 0.3em rgb(255 60 50 / 0.7);
+  animation: bd-flicker 0.9s steps(1) both;
+}
+
+@keyframes bd-flicker {
+  0%,
+  20%,
+  40% {
+    opacity: 1;
+  }
+  10%,
+  30% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.backdrop-still .board-callout,
+.backdrop-still .board-mode,
+.backdrop-still .board-jackpot {
+  animation-name: bd-fade;
+}
+
+@keyframes bd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Portrait: the machine fills the width, so the board gets its own band
+   above it and the table's canvas starts below the band. */
+@media (max-aspect-ratio: 1 / 1) {
+  .table-canvas {
+    inset-block-start: var(--band-portrait);
+  }
+
+  .board {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    block-size: var(--band-portrait);
+    padding-block-start: max(0.6rem, env(safe-area-inset-top));
+    padding-inline: 0.9rem 4.2rem;
+    column-gap: 0.9rem;
+  }
+
+  .board-left,
+  .board-right {
+    grid-column: auto;
+    padding: 0;
+    min-block-size: 0;
+  }
+
+  .board-left {
+    justify-self: start;
+    justify-items: start;
+    gap: 0.3rem;
+  }
+
+  .board-left::before,
+  .board-right::before {
+    display: none;
+  }
+
+  .board-right {
+    justify-self: end;
+    justify-items: end;
+    align-content: start;
+    gap: 0.25rem;
+    text-align: end;
+  }
+
+  .board-score-value {
+    font-size: clamp(2rem, 10vw, 3.4rem);
+  }
+
+  .board-balls {
+    justify-items: start;
+  }
+
+  .board-row {
+    gap: 0.8rem;
+  }
+
+  .board-multiplier {
+    font-size: 1.4rem;
+  }
+
+  .board-label {
+    font-size: 0.62rem;
+  }
+
+  .board-mode {
+    justify-items: end;
+    gap: 0.1rem;
+  }
+
+  .board-mode-name {
+    font-size: 1.5rem;
+  }
+
+  .board-mode-row {
+    gap: 0.5rem;
+  }
+
+  .board-mode-timer,
+  .board-jackpot-value {
+    font-size: 1.3rem;
+  }
+
+  .board-mode-progress {
+    font-size: 0.85rem;
+  }
+
+  .board-mode-bar {
+    display: none;
+  }
+
+  .board-jackpot {
+    justify-items: end;
+  }
+
+  .board-callouts {
+    justify-items: end;
+  }
+
+  .board-callout:not(:last-child) {
+    display: none;
+  }
+
+  .board-callout-head,
+  .board-callout-long .board-callout-head {
+    font-size: 1.25rem;
+    inline-size: auto;
+  }
+
+  .board-callout-tail {
+    font-size: 1rem;
+  }
+
+  .board-tilt,
+  .board-warning {
+    font-size: 1.8rem;
+  }
+}
+
+/* The score and callouts show on the backbox's dot-matrix display; this copy
+   is for screen readers only. */
+.board-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On tall screens the machine fills the width and its backbox the top, so
+   the pause button moves to the empty corner below the cabinet, on the side
+   away from the plunger knob. (Important: the HUD's Stack sets its alignment
+   inline.) */
+@media (max-aspect-ratio: 1 / 1) {
+  .hud {
+    inset: auto 0 0;
+    justify-content: flex-start !important;
+    align-items: end !important;
+  }
+}
+
+/* Cheat mode (?cheat): a compact panel of test shortcuts. */
+.cheats {
+  position: absolute;
+  inset-block-start: var(--space-base);
+  inset-inline-start: var(--space-base);
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-tight);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-button);
+  background: rgb(8 9 12 / 0.82);
+  font-size: 0.8rem;
+  z-index: 5;
+}
+
+.cheats-heading {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cheats-button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cheats-button:hover,
+.cheats-button:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.cheats-button kbd {
+  min-inline-size: 1.2rem;
+  font-family: inherit;
+  opacity: 0.6;
+}
